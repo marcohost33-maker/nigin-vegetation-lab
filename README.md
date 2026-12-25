@@ -1,6 +1,6 @@
 <h1 align="center">NIGIN · Vegetation Lab</h1>
 
-<p align="center"><b><a href="https://marcohost33-maker.github.io/nigin-vegetation-lab/NIGIN_VegetationLab_R18_4.html">▶ Im Browser spielen</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/marcohost33-maker/nigin-vegetation-lab/releases/download/r18.4/NIGIN_VegetationLab_R18_4.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R18.4 · Vorschau</p>
+<p align="center"><b><a href="https://marcohost33-maker.github.io/nigin-vegetation-lab/NIGIN_VegetationLab_R18_4_2.html">▶ Im Browser spielen</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/marcohost33-maker/nigin-vegetation-lab/blob/main/NIGIN_VegetationLab_R18_4_2.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R18.4.2 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · die Welt sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/screenshot.png" width="720" alt="Bildschirmfoto aus dem Vegetation Lab in der Bildstudie: ein goldenes Kornfeld aus 24 Sechsecken mit dichten Ähren auf einer braunen Erdplatte vor hellem Hintergrund. Oben die Wahl zwischen Wiese und Kornfeld sowie Bildstudie, WebGL 3D und Windszene 2.5D, in der Mitte unten die Lichtwahl Morgen, Tag, Abend, ganz unten Fläche, Windindex und die Knöpfe Pause, Reset und Hilfe."></p>
@@ -12,7 +12,7 @@ Ein generatives Botanik-Labor: **Wiese** und **Kornfeld** auf 1, 24 oder 216 Sec
 ## So startest du
 
 1. **Direkt im Browser:** oben auf *Im Browser spielen* klicken. Fertig.
-2. **Offline:** *HTML herunterladen*, dann die Datei mit Chrome, Edge, Firefox oder Safari öffnen. Es ist keine Installation nötig, nur JavaScript muss aktiv sein.
+2. **Offline:** *HTML herunterladen* öffnen, dort den Knopf *Download raw file* drücken, dann die Datei mit Chrome, Edge, Firefox oder Safari öffnen. Es ist keine Installation nötig, nur JavaScript muss aktiv sein.
    - Auf iPhone und iPad zeigt die Vorschau der Dateien-App kein JavaScript. Die Datei dort über *Teilen* in einem Browser öffnen.
 
 ## Bedienung
@@ -21,26 +21,30 @@ Oben wählst du **Wiese** oder **Kornfeld** und die Darstellung; unten Fläche (
 
 | Aktion | Tastatur | Maus / Touch |
 |---|---|---|
-| Kamera drehen und neigen (Bildstudie: Bild verschieben) | Pfeiltasten (2.5D-Szene fokussiert) | ziehen; Knöpfe unter *Kamera steuern* |
-| Zoom | **+ / −** (Bildstudie, 2.5D) | Mausrad; in 2.5D zwei Finger; Knöpfe *Näher* / *Weiter* |
-| Ansicht zurücksetzen | **0** (Bildstudie, 2.5D) | Doppelklick (Bildstudie, 2.5D); Knopf *Zurücksetzen* |
+| Kamera drehen und neigen (Bildstudie: Bild verschieben) | Pfeiltasten (2.5D- oder 3D-Szene angewählt) | ziehen; Knöpfe unter *Kamera steuern* |
+| Zoom | **+ / −** | Mausrad; in 2.5D und 3D zwei Finger; Knöpfe *Näher* / *Weiter* |
+| Ansicht zurücksetzen | **0** | Doppelklick (Bildstudie, 2.5D); Knopf *Zurücksetzen* |
 | Wind anhalten und weiter | **Leertaste** | Knopf *Pause* |
-| Fokusansicht verlassen · Hilfe schliessen | **Esc** | Knopf im Fenster |
+| Fokusansicht ein und aus | **F**, verlassen mit **Esc** | Knopf *Fokus* |
+| Hilfe schliessen | **Esc** | Knopf im Fenster |
 
 Ein Gamepad und ein Vollbild-Knopf sind in dieser Fassung noch nicht vorhanden.
 
 ## Barrierefreiheit
 
 - **Reduzierte Bewegung:** Meldet das System „Bewegung reduzieren“, startet der Wind angehalten, schaltet die Oberfläche Übergänge ab und hält laufenden Wind an, sobald die Einstellung wechselt.
-- **Sichtbarer Fokus:** Knöpfe, Eingabefelder und die 2.5D-Szene zeigen einen deutlichen Fokusrahmen.
+- **Sichtbarer Fokus:** Knöpfe, Eingabefelder sowie die 2.5D- und die 3D-Szene zeigen einen deutlichen Fokusrahmen.
 - **Ohne Ziehgesten:** Drehen, Neigen, Zoomen und Zurücksetzen gehen auch über die Knöpfe unter *Kamera steuern*.
+- **Einzeltasten abschaltbar:** In der Hilfe (**?**) lassen sich Tastenkürzel ohne angewählte Szene ausschalten, damit Spracheingabe nichts versehentlich auslöst.
+- **Zielgrössen:** Alle Bedienelemente der Hauptansicht sind mindestens 24 × 24 CSS-Pixel gross und werden nicht verdeckt; geprüft in Chromium, Firefox und WebKit bei fünf Fenstergrössen, noch nicht auf echten Geräten.
 - **Pause bei Tab-Wechsel:** Ist der Tab verborgen, rechnet und zeichnet das Labor nicht weiter.
-- **Noch nicht:** Tasten umbelegen, Textgrösse einstellen, Gamepad, Vollbild. Zielgrössen der Knöpfe sind auf echten Geräten noch nicht nachgemessen.
+- **Noch nicht:** Tasten umbelegen, Textgrösse einstellen, Gamepad, Vollbild.
 
 ## Was es ist und was (noch) nicht
 
 - Alle Bilder und Texturen erzeugt das Programm selbst (Code); es sind keine Fotos, keine KI-Bilder und keine Felddaten eingebettet. Die **Bildstudie** ist eine stilisierte Tafel, kein fotorealistisches Bild.
-- Der Wind ist qualitativ, nicht in m/s gemessen; 3D ist Beta und braucht WebGL2.
+- Der Wind ist qualitativ, nicht in m/s gemessen. Nur die Eigenschwingung der Weizenhalme (1 Hz) folgt der Fachliteratur (Berry u. a. 2004, dort 1,0 Hz für Winterweizen); 3D ist Beta und braucht WebGL2.
+- 3D und 2.5D nutzen dasselbe Windfeld. Es dreht sich mit der gewählten Windrichtung mit, und Halme behalten beim Biegen ihre Länge.
 
 ## Datenschutz
 
@@ -51,11 +55,22 @@ Ein Gamepad und ein Vollbild-Knopf sind in dieser Fassung noch nicht vorhanden.
 
 ## Prüfsumme
 
-Die Dateien in diesem Repository und im Release sind byte-gleich. SHA-256 (auch in `SHA256SUMS.txt`):
+SHA-256 (auch in `SHA256SUMS.txt`). Die Vorgängerin R18.4 bleibt unverändert hier und im Release `r18.4` liegen.
 
 ```
 2c0bf2c642c06e9dc8cb5da3bab0266a66ca3b3346d67e1984fbadc15e41c514  NIGIN_VegetationLab_R18_4.html
+13075e33fb2d267679ba3ee92a4a79bfd2a40024d0dc866664e3a5a69bea1dcc  NIGIN_VegetationLab_R18_4_2.html
 ```
+
+## Prüfen und ändern
+
+```
+node tools/csp.mjs pruefen          # CSP-Hashes und Prüfsummen
+node --test tests/windkern.test.mjs  # Rechenkern, ohne Browser
+node --test tests/browser.test.mjs   # Bedienung und Darstellung (braucht das Paket playwright)
+```
+
+Nach einer Änderung an der HTML-Datei erneuert `node tools/csp.mjs schreiben` die Hashes. Eine andere Browser-Engine wählt `LAB_BROWSER=firefox` oder `LAB_BROWSER=webkit`. Die Browserprüfung läuft mit Software-Rendering; sie ersetzt keinen Test auf echten Geräten.
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md).
 
