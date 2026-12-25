@@ -15,10 +15,15 @@ const URL_ = pathToFileURL(join(ROOT, process.env.LAB_FILE || 'NIGIN_VegetationL
 let browser;
 const LAUNCH = { // ohne Grafikkarte: Software-Rendering zulassen
   chromium: {args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']},
-  firefox: {firefoxUserPrefs: {'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true}},
+  firefox: {headless: false, firefoxUserPrefs: {'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true}},
   webkit: {},
 };
-before(async () => { if (engine) browser = await engine.launch(LAUNCH[NAME]); });
+before(async () => {
+  if (!engine) return;
+  browser = await engine.launch(LAUNCH[NAME]); const page = await browser.newPage();
+  const ok = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2')); await page.close();
+  if (!ok) throw Error(`${NAME} bietet hier kein WebGL2 (Firefox: xvfb-run -a voranstellen)`);
+});
 after(() => browser?.close());
 
 async function open(options = {}) {
