@@ -1,4 +1,5 @@
-// Bedienung und Darstellung im echten Chromium:  node --test tests/browser.test.mjs   (braucht das Paket "playwright")
+// Bedienung und Darstellung im echten Browser:  node --test tests/browser.test.mjs   (braucht das Paket "playwright")
+// Andere Engine:  LAB_BROWSER=firefox|webkit node --test tests/browser.test.mjs
 import test, {after, before} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -6,12 +7,18 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT} from '../tools/csp.mjs';
 
-let chromium; try { ({chromium} = createRequire(import.meta.url)('playwright')); } catch { /* unten gemeldet */ }
-if (!chromium && process.env.CI) throw Error('playwright fehlt');
-const opt = chromium ? {} : {skip: 'playwright nicht installiert'};
-const URL_ = pathToFileURL(join(ROOT, process.env.LAB_FILE || 'NIGIN_VegetationLab_R18_4_1.html')).href;
+const NAME = process.env.LAB_BROWSER || 'chromium';
+let engine; try { engine = createRequire(import.meta.url)('playwright')[NAME]; } catch { /* unten gemeldet */ }
+if (!engine && process.env.CI) throw Error('playwright fehlt');
+const opt = engine ? {} : {skip: 'playwright nicht installiert'};
+const URL_ = pathToFileURL(join(ROOT, process.env.LAB_FILE || 'NIGIN_VegetationLab_R18_4_2.html')).href;
 let browser;
-before(async () => { if (chromium) browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}); });
+const LAUNCH = { // ohne Grafikkarte: Software-Rendering zulassen
+  chromium: {args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']},
+  firefox: {firefoxUserPrefs: {'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true}},
+  webkit: {},
+};
+before(async () => { if (engine) browser = await engine.launch(LAUNCH[NAME]); });
 after(() => browser?.close());
 
 async function open(options = {}) {
@@ -107,4 +114,37 @@ test('Haupt-Renderer uebersteht Kontextverlust; reduzierte Bewegung startet ange
   assert.equal(await page.evaluate(() => window.__NIGIN_VEG_TEST.state.paused), true);
   const status = await page.evaluate(async () => { const T = window.__NIGIN_VEG_R11_TEST; await T.r11RunMain(); return [T.r11Main.last.status, T.r11Main.last.errors, T.engine.gl.getContextAttributes().premultipliedAlpha]; });
   assert.deepEqual(status, ['LOCAL_MAIN_RENDERER_PASS', [], true]); await close();
+});
+
+test('Feld ist vollstaendig sichtbar und liegt nicht hinter Karte, Lichtleiste oder Knoepfen', opt, async () => {
+  for (const [width, height] of [[1280, 800], [1000, 720], [768, 1024], [390, 844], [844, 390]]) {
+    const {page, close} = await open({viewport: {width, height}}); await page.evaluate(() => { window.__NIGIN_VEG_TEST.state.paused = true; });
+    for (const view of ['cpu', 'live']) for (const biome of ['wheat', 'meadow']) for (const n of [1, 24, 216]) {
+      for (const s of [`[data-view=${view}]`, `[data-biome=${biome}]`, `[data-count="${n}"]`]) await press(page, s);
+      await settle(page); await settle(page);
+      const bad = await page.evaluate(([view, top]) => {
+        const T = window.__NIGIN_VEG_TEST, stage = document.querySelector('#stage').getBoundingClientRect(), out = new Set();
+        const blocks = ['#overlayText', '#r9SceneTools', '#r8Diag>summary', '#nx-open'].map(q => [q, document.querySelector(q).getBoundingClientRect()]);
+        const w = stage.width, h = stage.height, m = T.engine.vp, cam = view === 'cpu' && T.cpuCamera(w, h);
+        const project = (x, y, z) => { if (cam) return cam.project(x, y, z); const [a, b, , c] = [0, 1, 2, 3].map(i => m[i] * x + m[4 + i] * y + m[8 + i] * z + m[12 + i]); return {x: (a / c + 1) / 2 * w, y: (1 - b / c) / 2 * h}; };
+        for (const [q, r] of T.makeCells(T.state.count)) { const [cx, cz] = T.point(q, r); for (let i = 0; i < 6; i++) for (const y of [-.13, top]) {
+          const a = Math.PI / 6 + i * Math.PI / 3, p = project(cx + T.R * Math.cos(a), y, cz + T.R * Math.sin(a)), X = p.x + stage.x, Y = p.y + stage.y;
+          if (p.x < 0 || p.y < 0 || p.x > w || p.y > h) out.add('Rand');
+          for (const [name, b] of blocks) if (X > b.left && X < b.right && Y > b.top && Y < b.bottom) out.add(name);
+        } }
+        return [...out]; }, [view, biome === 'wheat' ? 1 : .3]);
+      assert.deepEqual(bad, [], `${width}x${height} ${view} ${biome} ${n}`);
+    }
+    await close();
+  }
+});
+
+test('Nach einer Unterbrechung der Grafik kehrt die 3D-Ansicht von selbst zurueck, eine neue Wahl bleibt', opt, async () => {
+  const {page, close} = await open(); await press(page, '[data-view=live]'); await settle(page);
+  const cut = choose => page.evaluate(async choose => {
+    const T = window.__NIGIN_VEG_TEST, c = document.querySelector('#gl'), ext = T.engine.gl.getExtension('WEBGL_lose_context'), wait = n => new Promise((r, j) => { setTimeout(j, 6000, Error(n)); c.addEventListener(n, () => setTimeout(r, 60), {once: true}); });
+    const lost = wait('webglcontextlost'); ext.loseContext(); await lost; const during = T.state.view; if (choose) document.querySelector(choose).click();
+    const back = wait('webglcontextrestored'); ext.restoreContext(); await back; return [during, T.state.view, T.engine.ready]; }, choose);
+  assert.deepEqual(await cut(null), ['cpu', 'live', true]);
+  assert.deepEqual(await cut('[data-view=photo]'), ['cpu', 'photo', true]); await close();
 });

@@ -5,10 +5,10 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT, currentPolicy, expectedPolicy, gameFiles, sums} from '../tools/csp.mjs';
 
-const html = readFileSync(join(ROOT, 'NIGIN_VegetationLab_R18_4_1.html'), 'utf8');
+const html = readFileSync(join(ROOT, 'NIGIN_VegetationLab_R18_4_2.html'), 'utf8');
 const cut = (from, to) => { const i = html.indexOf(from); assert.ok(i >= 0, from); return html.slice(i, html.indexOf(to, i)); };
 const lab = new Function(`
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),state={wind:4.2,windAngle:27};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),state={wind:4.2,windAngle:27,biome:'wheat'};
 ${cut('const R=Math.sqrt', '\n')}
 ${cut('function makeCells', 'const frameCache')}
 ${cut('const frameCache', 'const PLANT_TOP')}
@@ -77,4 +77,9 @@ test('Felder haben 1, 24 und 216 zusammenhaengende Zellen; der Bildrahmen umschl
     const f = lab.fieldFrame(n); for (const [q, r] of cells) { const [x, z] = lab.point(q, r); assert.ok(Math.hypot(x - f.x, z - f.z) <= f.radius); }
   }
   assert.ok(Math.abs(lab.fieldFrame(24).x + .5373) < 1e-4); // Feldmitte liegt nicht im Ursprung
+});
+
+test('Weizenhalme schwingen im belegten Bereich von 0,5 bis 2 Hz', () => {
+  const hz = lab.windRates(4.2, 'wheat')[3] / lab.TAU; assert.ok(hz >= .5 && hz <= 2, `${hz} Hz`);
+  assert.equal(lab.windRates(1, 'wheat')[3], lab.windRates(12, 'wheat')[3]); // Eigenfrequenz haengt nicht vom Wind ab
 });

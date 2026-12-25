@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091516"><title>NIGIN · Vegetation Lab R18.4.1 – Wiese &amp; Kornfeld – 1 / 24 / 216 Hex</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0v7rzuozijlPhAzyURI/G9z69FfW6O44UOwkjyDcP8g=' 'sha256-uct+1ZUjFugdumACl25Zd9LoCgGybF4FhiCgLZB05Gk=' 'sha256-CfUHUq7H/vy6y1cv6pdUGMgJMYIrNsvwq3Jw91yA/Co=' 'sha256-drX6sYG0mnZkGLCW47Pm1aOyDCFkTagZZVMXKx3x6Qc=' 'sha256-YHG/wLG9dXvwrlsdogtLkL7WLwtfcSkfBdIMSOV09qA='; style-src 'sha256-lPgmDlNb4xTi5nSFlc6yIXMR0/dTUOmwsdvVBWT2gco=' 'sha256-JQ0AkmS3pCseghCixFFNRqunkaLL8MRhmenIy8QbiHU=' 'sha256-6T/50TgxbFDlYLQsxC87Sqlt2iRjNCav1fh6ITnzQwg=' 'sha256-xPuU059M5NRVRlm3fWwDRlz8tqBxqJCh3URVgtsyiZI='; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091516"><title>NIGIN · Vegetation Lab R18.4.2 – Wiese &amp; Kornfeld – 1 / 24 / 216 Hex</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0v7rzuozijlPhAzyURI/G9z69FfW6O44UOwkjyDcP8g=' 'sha256-JiiGcrx2R+do1fxVEADytbugBhvPIrj5yCZMvgBVnR0=' 'sha256-CfUHUq7H/vy6y1cv6pdUGMgJMYIrNsvwq3Jw91yA/Co=' 'sha256-drX6sYG0mnZkGLCW47Pm1aOyDCFkTagZZVMXKx3x6Qc=' 'sha256-YHG/wLG9dXvwrlsdogtLkL7WLwtfcSkfBdIMSOV09qA='; style-src 'sha256-uZZKXJ2MViiru65fXGWY7vxWS6Y7fqydd5obgLSH5kQ=' 'sha256-JQ0AkmS3pCseghCixFFNRqunkaLL8MRhmenIy8QbiHU=' 'sha256-6T/50TgxbFDlYLQsxC87Sqlt2iRjNCav1fh6ITnzQwg=' 'sha256-xPuU059M5NRVRlm3fWwDRlz8tqBxqJCh3URVgtsyiZI='; img-src data:; connect-src 'none'; media-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:dark;--bg:#091516;--panel:#0e2326;--border:#366066;--ink:#e8f6ed;--muted:#a4c4bc;--accent:#8be5bd}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #a4fbe3;outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}
 #app{height:100vh;height:100dvh;min-height:440px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
@@ -249,10 +249,13 @@ footer{background:linear-gradient(135deg,#0d292b,#0a1d22);border-top-color:#5377
 @media(max-width:420px){.r18Inspector{padding:10px;margin:10px 0}}
 
 .r15VisuallyHidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-#app #stage:has(#photo:not([hidden])){background:#e7ede9}#stage:has(#photo:not([hidden])) #r9Integrity{color:#15372b;text-shadow:none}#stage:has(#photo:not([hidden])) #r9VisualGuide{display:none}
-/* R18.4.1: keine verdeckten Bedienelemente und Texte, Reglerziel mindestens 24 px hoch */
+#app #stage:has(#photo:not([hidden])){background:#e7ede9}#stage:has(#photo:not([hidden])) #r9VisualGuide{display:none}
+/* R18.4.2: keine verdeckten Bedienelemente und Texte, Reglerziel mindestens 24 px hoch */
 .slider,#r6WindAngle{min-height:24px}#gl:focus-visible{outline:3px solid #95ebbd;outline-offset:-4px}
-#r9Integrity{bottom:30px}#r6metrics{bottom:50px}#perf{bottom:98px}
+#r9Integrity{bottom:36px;max-width:none}#stage #r9Integrity,#status span{background:#0d2520d9;color:#e3f3e8;text-shadow:none;border-radius:7px;padding:4px 8px}
+#status{justify-content:flex-end;left:16px;right:16px}#caption{margin-right:auto}@media(max-width:1240px){#caption{display:none}#r9Integrity{bottom:12px}}
+input[type=range]{background:transparent}#transferNote{bottom:96px}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#4d6a68}input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#9beed0}input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#9beed0}
+#r8Diag .liveValues{display:grid;gap:4px;margin:4px 0 10px}#r8Diag .liveValues>:not([hidden]){display:block!important;position:static!important;max-width:none!important;padding:0;border:0;background:none;color:#cfe8dc;font-size:11px;line-height:1.45}
 .keyToggle{display:inline-flex;align-items:center;gap:9px;min-height:32px}.keyToggle input{width:20px;height:20px;flex:none}
 @media(max-width:700px){#nx-root #nx-open{right:7px;padding:8px 10px;font-size:11px!important}}
 </style><style id="nx-lab-style">#nx-root,#nx-root *{box-sizing:border-box}#nx-root{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#eaf5f3;position:fixed;inset:0;z-index:2147483642;pointer-events:none;isolation:isolate}#nx-root #nx-open,#nx-root #nx-dim,#nx-root #nx-dialog{pointer-events:auto}#nx-root button,#nx-root input{font:inherit}#nx-root button{cursor:pointer}#nx-root [hidden]{display:none!important}#nx-open.nx-covered{display:none}#nx-open{position:fixed;z-index:2147483644;top:calc(var(--stage-top,72px) + 62px);bottom:auto!important;right:max(11px,env(safe-area-inset-right));padding:8px 14px;font-size:12px!important;border:1px solid #a4fff0;border-radius:99px;color:#0a2927;background:#b0f9e9;font-weight:780!important;box-shadow:0 7px 35px #001c1c99;min-height:40px}#nx-open:focus-visible,#nx-root button:focus-visible,#nx-root input:focus-visible{outline:3px solid #ffee82;outline-offset:3px}#nx-dim{position:fixed;z-index:2147483644;inset:0;background:#07171bd9;backdrop-filter:blur(5px)}#nx-dialog{position:fixed;z-index:2147483645;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100vw - 22px));max-height:min(92vh,940px);overflow:auto;background:#0a2229;border:1px solid #427781;border-radius:23px;box-shadow:0 28px 90px #000a;overscroll-behavior:contain;color:#e6f6f3}#nx-dialog .nx-wrap{padding:clamp(16px,2.5vw,31px);display:grid;gap:18px}#nx-dialog header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}#nx-dialog h2{margin:3px 0;font-size:clamp(20px,3.2vw,30px);line-height:1.18;letter-spacing:-.04em;color:#f5fbf9}#nx-dialog h3{font-size:16px;margin:0;color:#dcfff4}#nx-dialog p{margin:0;color:#b6d0d3}#nx-dialog .nx-kicker{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.14em;color:#95f1d5}#nx-close{border:1px solid #457278;background:#15333e;color:#fff;border-radius:12px;width:48px;min-height:48px;flex-shrink:0}#nx-dialog .nx-bar{display:flex;gap:9px;flex-wrap:wrap}#nx-dialog .nx-btn{min-height:43px;border:1px solid #42757b;border-radius:11px;color:#def4f1;background:#18424b;padding:9px 14px;font-weight:650}#nx-dialog .nx-btn.nx-primary{background:#a0f1db;color:#092d2b;border-color:#bdfbea}#nx-dialog .nx-pill{font-size:11px;font-weight:750;padding:4px 10px;border:1px solid #4c7475;border-radius:30px;color:#c3e2e0;align-self:flex-start}#nx-dialog .nx-pill.nx-good{border-color:#388c69;color:#a6f4b8}#nx-dialog .nx-pill.nx-bad{border-color:#d3876b;color:#ffd1a7}#nx-dialog .nx-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,0.8fr);gap:14px}#nx-dialog .nx-panel{min-width:0;border-radius:15px;border:1px solid #284d56;background:#102f36;padding:17px;display:grid;align-content:start;gap:12px}#nx-dialog .nx-outputs{min-height:180px;max-height:315px;overflow:auto;margin:0;padding:14px;border:1px solid #32636b;border-radius:12px;background:#061a21;color:#bde9e6;white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}#nx-dialog .nx-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#nx-dialog .nx-muted{font-size:12px;color:#9ebac0}#nx-dialog .nx-label{display:block;font-weight:700;color:#deeeeb}#nx-dialog input[type=file],#nx-dialog input[type=number]{border:1px solid #507983;border-radius:9px;background:#061f25;color:#fff;padding:10px;width:100%;min-height:44px}#nx-dialog canvas{width:100%;height:auto;display:block;background:#09262b;border-radius:10px;border:1px solid #3c656b}#nx-dialog .nx-facts{display:grid;gap:9px}#nx-dialog .nx-facts div{display:flex;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #254d54}#nx-dialog .nx-facts strong{color:#c5f9de;font-variant-numeric:tabular-nums}#nx-dialog footer{font-size:11px;color:#95b5ba;border-top:1px solid #31535b;padding-top:12px}#nx-dialog .nx-focus{color:#e7cf99;font-weight:700}#nx-root.nx-is-open #nx-open{visibility:hidden}@media(max-width:700px){#nx-dialog{max-height:calc(100dvh - 10px);border-radius:16px;width:calc(100vw - 10px)}#nx-dialog .nx-grid{grid-template-columns:1fr}#nx-dialog .nx-wrap{gap:12px}#nx-open{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#nx-dialog .nx-panel{padding:12px}#nx-dialog .nx-outputs{max-height:230px;min-height:140px}}@media(prefers-reduced-motion:reduce){#nx-root *,#nx-root *::before,#nx-root *::after{transition:none!important;animation:none!important}}
@@ -260,11 +263,11 @@ footer{background:linear-gradient(135deg,#0d292b,#0a1d22);border-top-color:#5377
 </style><style id="nx-r3-style">#nx-dialog .nx-r3{background:linear-gradient(140deg,#112f37,#0a252e);border:1px solid #5a8b94;border-radius:16px;padding:16px;display:grid;gap:12px;color:#e5f8f1;min-width:0}#nx-dialog .nx-r3-h{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}#nx-dialog .nx-r3-h h3{font-size:17px;margin:3px 0;color:#d7ffeb}#nx-dialog .nx-r3-h small{font-size:10px;letter-spacing:.18em;font-weight:850;color:#8acfb5}#nx-dialog .nx-r3-h p,#nx-dialog .nx-r3-limit{font-size:11px;line-height:1.5;color:#abcac8;margin:4px 0}#nx-dialog #nx-r3-status{font:11px/1.3 ui-monospace,monospace;border:1px solid #648b8b;border-radius:9px;padding:6px 10px;max-width:100%;overflow-wrap:anywhere}#nx-dialog #nx-r3-status[data-level=pass]{color:#b6ffdc;border-color:#61b899}#nx-dialog #nx-r3-status[data-level=fail]{color:#ffd5c0;border-color:#de9e83}#nx-dialog .nx-r3-main{display:flex;flex-wrap:wrap;align-items:end;gap:9px;min-width:0}#nx-dialog .nx-r3-main label{display:grid;gap:6px;color:#c7e2d8;font-size:12px;flex:1 1 100px;min-width:0}#nx-dialog .nx-r3-main input,#nx-dialog .nx-r3-main textarea,#nx-dialog .nx-r3-main select{display:block;width:100%;color:#f1fff9;background:#07252b;border:1px solid #598589;border-radius:9px;padding:9px;min-height:42px;font:13px ui-monospace,monospace}#nx-dialog .nx-r3-main textarea{min-height:108px;resize:vertical;white-space:pre}#nx-dialog .nx-r3-main .wide{flex-basis:100%;max-width:none}#nx-dialog .nx-r3-buttons{display:flex;gap:8px;flex-wrap:wrap}#nx-dialog .nx-r3-buttons button{font-weight:750;background:#1c5359;color:#f3fffb;border:1px solid #71b7a8;border-radius:9px;min-height:42px;padding:9px 14px}#nx-dialog .nx-r3-buttons button:disabled{opacity:.45}#nx-dialog #nx-r3-chart{display:block;width:100%;height:146px;border:1px solid #355f68;border-radius:12px;background:#092029}#nx-dialog #nx-r3-log{font:11px/1.52 ui-monospace,monospace;color:#c9eae0;margin:0;white-space:pre-wrap;overflow:auto;max-height:240px;min-height:70px;border:1px solid #345963;background:#081d27;border-radius:10px;padding:12px}#nx-dialog .nx-r3 .nx-r3-note{font-size:11px;color:#b9d7cc;line-height:1.5;flex-basis:100%}@media(max-width:650px){#nx-dialog .nx-r3{padding:12px}#nx-dialog .nx-r3-buttons button{flex:1 1 100%}#nx-dialog .nx-r3-h h3{font-size:15px}}
 #nx-dialog #nx-r3-jump{background:#25645a;color:#ddfff1;min-height:39px;border:1px solid #7cc8b2;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px}#nx-dialog #nx-r3-jump:focus-visible{outline:3px solid #e1ff9b;outline-offset:2px}
 </style></head><body>
-<div id="app"><header><div class="brand"><span class="symbol" aria-hidden="true">N</span><div><b>NIGIN · VEGETATION LAB R18</b><small>WIESE &amp; KORNFELD · OFFLINE · R18</small></div></div>
+<div id="app"><header><div class="brand"><span class="symbol" aria-hidden="true">N</span><div><b>NIGIN · VEGETATION LAB</b><small>WIESE &amp; KORNFELD · OFFLINE · R18.4.2</small></div></div>
 <div class="buttons biomeButtons" role="group" aria-label="Biom"><button type="button" data-biome="meadow" aria-pressed="false">Wiese</button><button type="button" data-biome="wheat" aria-pressed="true">Kornfeld</button></div>
 <div class="buttons viewButtons" role="group" aria-label="Darstellung"><button type="button" data-view="photo" aria-pressed="true">Bildstudie</button><button type="button" data-view="live" id="liveButton" aria-pressed="false">WebGL 3D (Beta)</button><button type="button" data-view="cpu" aria-pressed="false">Windszene 2.5D</button></div></header>
 <main id="stage" aria-label="Vegetationssimulation"><img id="photo" alt="Prozedural gezeichnete Vegetationstafel" decoding="async"><canvas id="gl" hidden tabindex="0" role="img" aria-label="Interaktive 3D-Studie: Ziehen oder Pfeiltasten zum Drehen, Mausrad oder Plus/Minus zum Zoomen, 0 setzt zurück"></canvas><canvas id="cpu" hidden tabindex="0" role="img" aria-label="Interaktive prozedurale 2.5D-Windlandschaft: Ziehen oder Pfeiltasten zum Drehen, Zwei-Finger-Geste oder Plus/Minus zum Zoomen, 0 setzt zurück"></canvas>
-<section id="overlayText" aria-live="polite"><div class="r9Eyebrow">NIGIN / GENERATIVE BOTANIK</div><h1 id="heading">Kornfeld · 24 Hexagone</h1><p id="description">24 m² · zusammenhängendes Kornfeld</p><small id="modeText">Prozedurale Standbildtafel</small></section><div id="transferNote" role="status" aria-live="polite" hidden>Keine externen Daten geladen.</div><div id="perf" role="status" aria-live="off" hidden>2.5D-CPU-Metrik</div><output id="r6metrics" aria-live="off" hidden>Render-Diagnose</output>
+<section id="overlayText" aria-live="polite"><div class="r9Eyebrow">NIGIN / GENERATIVE BOTANIK</div><h1 id="heading">Kornfeld · 24 Hexagone</h1><p id="description">24 m² · zusammenhängendes Kornfeld</p><small id="modeText">Prozedurale Standbildtafel</small></section><div id="transferNote" role="status" aria-live="polite" hidden>Keine externen Daten geladen.</div>
 <div id="r9VisualGuide" aria-hidden="true"><span class="r9Compass">XZ</span><span class="r9CompassArrow">↗</span><span class="r9CompassSub">Weltachsen · keine geografische Karte</span></div>
   <div id="r9SceneTools" role="group" aria-label="Szenenlicht und Darstellung">
    <span id="r9LightName">Licht</span>
@@ -274,10 +277,11 @@ footer{background:linear-gradient(135deg,#0d292b,#0a1d22);border-top-color:#5377
    <button type="button" id="r9Focus" aria-pressed="false" aria-label="Fokusmodus ein- oder ausschalten" title="Fokusmodus (Taste F)">Fokus ⤢</button>
   </div>
   <div id="r9Integrity" role="status" aria-live="polite">VISUELLE STUDIE · keine Felddaten</div>
-  <div id="status"><span id="caption">1 Hexagon = 1 m² · 24 und 216 bilden zusammenhängende Felder</span><span>R18.4.1 · Bildtafeln prozedural · 3D Beta</span></div>
+  <div id="status"><span id="caption">1 Hexagon = 1 m² · 24 und 216 bilden zusammenhängende Felder</span><span>R18.4.2 · Bildtafeln prozedural · 3D Beta</span></div>
 <div id="helpPanel" hidden role="region" aria-label="Kurzanleitung"><h2>Darstellungsmodi</h2><p><strong>Bildstudie:</strong> Bildtafeln, die das Programm selbst im Browser zeichnet (Code, keine Fotos und keine eingebetteten Bilder). Die Tafeln für 1, 24 und 216 Hexagone sind stilisierte Näherungen, nicht fotografierte Felder. Die Bildansicht unterstützt Ziehen und Zoom bis Faktor 4, Doppelklick setzt zurück. Sie ist bewusst nicht animiert, um Bildstreifenartefakte zu vermeiden. Die Windregelung wirkt nur in den animierten 3D- und 2.5D-Modi. Ab R7 ist die qualitative Windrichtung in Weltachsen frei wählbar.</p><p><strong>3D live (Beta):</strong> eigene, prozedurale Halme und Ähren. Ein räumlich zusammenhängendes, qualitatives Windfeld bewegt Pflanzen über Hex-Grenzen hinweg. Der Slider ist KEINE gemessene Geschwindigkeit in m/s. Das Vertexbudget wird für große Felder begrenzt; die Darstellungsdichte wird reduziert; sie entspricht nicht der biologischen Bestandsdichte. WebGL2 wird benötigt. Ziehen: Kamera drehen, Mausrad oder Zwei-Finger-Geste: zoomen.</p><p><strong>Windszene 2.5D:</strong> Tatsächlich prozedural gezeichnete, dreidimensional projizierte Halmkurven mit globalem qualitativen Windfeld, auch ohne WebGL2. Frei drehbarer Blick und Zoom, aber keine Hardware-3D-Pipeline oder fotorealistischen Materialien. Für große Felder werden explizit weniger Darstellungs-Proxies verwendet. CPU-p50/p95 sind Zeichenzeiten des eigenen Canvas-Codes, keine Gesamtframerate.</p><p><strong>Leistungsgrenze:</strong> bei manchen GPUs und mobilen Browsern bleibt WebGL2 nicht verfügbar; dann bietet der 2.5D-Modus eine interaktive Alternative. Die Grafik ist nicht fotorealistisch kalibriert; auf echter Browser-GPU weiterhin ungeprüft. Es werden keine Netzwerkanfragen ausgeführt.</p><p><strong>Tastatur:</strong> Szene anwählen, dann Pfeiltasten drehen und neigen, + und − zoomen, 0 setzt zurück. Leertaste hält den Wind an, F schaltet die Fokusansicht.</p><p><label class="keyToggle"><input type="checkbox" id="keyShortcuts" checked> Einzeltasten auch ohne angewählte Szene</label></p><button type="button" id="hideHelp">Schließen</button></div>
-<details id="r8Diag"><summary>Diagnostik · R18</summary><div class="r8Inside">
+<details id="r8Diag"><summary>Diagnostik</summary><div class="r8Inside">
      <button type="button" id="r9DiagClose" class="r9DiagClose" aria-label="Diagnostik schliessen">Schliessen ×</button>
+<div class="liveValues"><div id="perf" role="status" aria-live="off" hidden>2.5D-CPU-Metrik</div><output id="r6metrics" aria-live="off" hidden>Render-Diagnose</output><output id="r7GfxStatus" role="status" aria-live="polite">WebGL2: noch nicht getestet</output></div>
 <small>Nur auf Anforderung: lokale Frame-Abstände, JS-Zeichen-/Submitzeit und optional GPU-Query. Keine gemessene Display-FPS, keine Naturkalibrierung.</small>
 <div><button id="r8Start" type="button">15 s prüfen</button><button id="r8Stop" type="button" disabled>Stoppen</button><button id="r8Export" type="button" disabled>JSON exportieren</button></div>
 <div class="r10ProbeSection" role="group" aria-label="WebGL2-Selbstprüfung">
@@ -340,7 +344,7 @@ footer{background:linear-gradient(135deg,#0d292b,#0a1d22);border-top-color:#5377
 <button type="button" data-camera="up">↑ Höher</button><button type="button" data-camera="down">↓ Tiefer</button>
 <button type="button" data-camera="in">+ Näher</button><button type="button" data-camera="out">− Weiter</button>
 <button type="button" data-camera="home">⌂ Zurücksetzen</button></div></details>
-<div class="group" id="notice" role="status">Offline bereit</div><output id="r7GfxStatus" role="status" aria-live="polite">WebGL2: noch nicht getestet</output></footer></div>
+<div class="group" id="notice" role="status">Offline bereit</div></footer></div>
 <script>/* NIGIN Vegetation Patch Exchange v1.0.0 – pure, dependency-free browser/Node module.
  * Parameter transfer only. Not a geometry converter, biological model, wind speed, or world migration.
  */
@@ -395,7 +399,7 @@ function r9UpdateLighting(){
  cpuEngine.baseKey='';state.dirty=true;
 }
 function r9SetLight(key){if(!Object.hasOwn(R9_LIGHT,key))return; if(r8Audit.running)r8Stop('ABORT_LIGHT_CHANGED');state.light=key;r9UpdateLighting();}
-function r9SetFocus(value){const on=Boolean(value);$('app').classList.toggle('r9FocusMode',on);$('r9Focus').setAttribute('aria-pressed',String(on));$('r9Focus').textContent=on?'Fokus beenden':'Fokus ⤢';cpuEngine.baseKey='';state.dirty=true;}
+function r9SetFocus(value){const on=Boolean(value);$('app').classList.toggle('r9FocusMode',on);$('r9Focus').setAttribute('aria-pressed',String(on));$('r9Focus').textContent=on?'Fokus beenden':'Fokus ⤢';sceneBoxCache=null;cpuEngine.baseKey='';state.dirty=true;}
 
 const hash=(n)=>{let x=(n|0)+0x6d2b79f5;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return ((x^(x>>>14))>>>0)/4294967296};
 function makeCells(n){
@@ -404,7 +408,7 @@ function makeCells(n){
  let all=[];for(let q=-8;q<=8;q++)for(let r=-8;r<=8;r++){const radius=Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r));if(radius<=8 && !(q===8 && r===0))all.push([q,r]);}return all.slice(0,n);
 }
 const point=(q,r)=>[Math.sqrt(3)*R*(q+r/2),1.5*R*r];
-// R18.4.1: Bildmitte und Umkreis des Feldes. Zentriert die Kamera, Zellkoordinaten und Austauschformat bleiben unveraendert.
+// R18.4.2: Bildmitte und Umkreis des Feldes. Zentriert die Kamera, Zellkoordinaten und Austauschformat bleiben unveraendert.
 const frameCache=new Map();
 function fieldFrame(count){
  let f=frameCache.get(count);if(f)return f;
@@ -414,6 +418,25 @@ function fieldFrame(count){
  frameCache.set(count,f);return f;
 }
 const PLANT_TOP=Object.freeze({wheat:1.2,meadow:.4});
+// R18.4.2: groesster Platz auf der Buehne (Anteile 0..1, y nach unten), an dem Titelkarte, Lichtleiste und Knoepfe das Feld nicht verdecken.
+// Umriss des Feldes: Superellipse mit den Halbachsen a und b. Haengt bewusst nicht von Drehung, Neigung oder Zoom ab, damit nichts springt.
+const FULL_BOX=Object.freeze({x:0,y:0,w:1,h:1}),OUTLINE=3;let sceneBoxCache=null;
+function freeBox(W,H,blocks,a,b){
+ const pad=6,full=Math.min(W/a,H/b)/2,fit=(cx,cy)=>{let k=Math.min(cx/a,(W-cx)/a,cy/b,(H-cy)/b);
+  for(const q of blocks){const dx=(clamp(cx,q[0]-pad,q[2]+pad)-cx)/a,dy=(clamp(cy,q[1]-pad,q[3]+pad)-cy)/b;k=Math.min(k,(Math.abs(dx)**OUTLINE+Math.abs(dy)**OUTLINE)**(1/OUTLINE));}return k;};
+ let best=null,top=0;for(let i=1;i<48;i++)for(let j=1;j<48;j++){const cx=W*i/48,cy=H*j/48,k=fit(cx,cy),score=k*(1-.35*Math.hypot(i/24-1,.5*(j/24-1)));if(score>top){top=score;best=[cx,cy,k];}}
+ if(!best||best[2]<.42*full)return FULL_BOX; // zu wenig Platz: lieber gross hinter der Karte
+ const [cx,cy,k]=best;return {x:(cx-k*a)/W,y:(cy-k*b)/H,w:2*k*a/W,h:2*k*b/H};
+}
+function sceneBox(){
+ if(cpuEngine.fullFrame)return FULL_BOX;
+ const f=fieldFrame(state.count),top=PLANT_TOP[state.biome],key=state.count+state.biome;
+ if(sceneBoxCache?.key===key)return sceneBoxCache.box;
+ const r=stage.getBoundingClientRect(),blocks=['#overlayText','#r9SceneTools','#r8Diag>summary','#nx-open','#r9Integrity'].map(q=>document.querySelector(q)).filter(e=>e&&e.getClientRects().length)
+  .map(e=>{const b=e.getBoundingClientRect();return [b.left-r.left,b.top-r.top,b.right-r.left,b.bottom-r.top];});
+ const box=r.width&&r.height?freeBox(r.width,r.height,blocks,f.radius+.4*top,.556*f.radius+.415*(top+.13)):FULL_BOX;
+ sceneBoxCache={key,box};return box;
+}
 function updateText(){
  $('heading').textContent=SO[state.biome]+' · '+(state.count===1?'1 Hexagon':state.count+' Hexagone');
  $('description').textContent=state.count+' m² · '+(state.biome==='wheat'?'Zusammenhängendes Ährenfeld':'Zusammenhängender Wiesenteppich')+' · '+(state.view==='live'?'prozedurale WebGL-3D-Studie':state.view==='cpu'?'prozedurale Canvas-2.5D-Windszene':'synthetische Bildstudie');
@@ -429,24 +452,32 @@ const assetCache=new Map();let activePhotoKey='',photoTicket=0;
 function photoTransform(){
  const z=state.photoZoom;const bx=Math.max(0,(z-1)*stage.clientWidth*.5),by=Math.max(0,(z-1)*stage.clientHeight*.5);
  state.photoPanX=clamp(state.photoPanX,-bx,bx);state.photoPanY=clamp(state.photoPanY,-by,by);
- const transform='translate('+state.photoPanX.toFixed(2)+'px,'+state.photoPanY.toFixed(2)+'px) scale('+z.toFixed(4)+')';
+ // Feld der Tafel in die freie Flaeche legen; Buehne und Tafel haben dieselbe Farbe.
+ const W=stage.clientWidth,H=stage.clientHeight,v=sceneBox(),q=studyFrame(state.count),k=Math.min(W/1600,H/1000)||1,up=q.s*(state.biome==='wheat'?1.15:.63);
+ const l=q.cx+(q.minX-q.SQ/2)*q.s,r=q.cx+(q.maxX+q.SQ/2)*q.s,t=q.cy+(q.minY-q.squash)*q.s-up,b=q.cy+(q.maxY+q.squash)*q.s+q.slab;
+ const fit=Math.min(1.7,.93*Math.min(v.w*W/((r-l)*k),v.h*H/((b-t)*k)))*z,ox=(v.x+v.w/2-.5)*W-((l+r)/2-800)*k*fit,oy=(v.y+v.h/2-.5)*H-((t+b)/2-500)*k*fit;
+ const transform='translate('+(ox+state.photoPanX).toFixed(2)+'px,'+(oy+state.photoPanY).toFixed(2)+'px) scale('+fit.toFixed(4)+')';
  photo.style.transform=transform;
 }
 function resetPhotoCamera(){state.photoZoom=1;state.photoPanX=0;state.photoPanY=0;photoTransform();}
 // R18.4: Bildtafeln werden prozedural im Browser gezeichnet (Code, keine eingebetteten Bilder, keine Fremdrechte).
 // Deterministisch je Biom und Massstab (Seed aus dem Schluessel); nur die gewaehlte Tafel wird gezeichnet.
 function studyRng(key){let h=2166136261;for(const ch of key){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+// Lage des Feldes auf der 1600x1000-Tafel; Zeichnung und Bildausschnitt nutzen dieselben Werte.
+function studyFrame(n){
+ const hexes=makeCells(n),SQ=Math.sqrt(3),squash=.52;
+ let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;for(const[q,r]of hexes){const x=SQ*(q+r/2),y=1.5*r*squash;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+ const s=Math.min(1600*.78/(maxX-minX+SQ),1000*.5/(maxY-minY+2*squash+.9)),cx=800-(minX+maxX)/2*s,cy=580-(minY+maxY)/2*s;
+ return {s,cx,cy,slab:Math.max(6,s*.22),hexes,SQ,squash,minX,maxX,minY,maxY};
+}
 function paintStudy(key){
  const m=/^im_(meadow|wheat)_(one|24|216)$/.exec(key);if(!m)throw Error('Fehlender Bildbaustein '+key);
  const wheat=m[1]==='wheat',n=m[2]==='one'?1:+m[2],rnd=studyRng(key);
  const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  g.fillStyle='#e7ede9';g.fillRect(0,0,W,H); // gleiche Farbe wie #stage: keine Tafelkante
- const hexes=makeCells(n),SQ=Math.sqrt(3),squash=.52;
- let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;for(const[q,r]of hexes){const x=SQ*(q+r/2),y=1.5*r*squash;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
- const s=Math.min(W*.78/(maxX-minX+SQ),H*.5/(maxY-minY+2*squash+.9)),cx=W/2-(minX+maxX)/2*s,cy=H*.58-(minY+maxY)/2*s;
+ const {s,cx,cy,slab,hexes,SQ,squash,minX,maxX,minY,maxY}=studyFrame(n);
  const corner=(x,y,i)=>{const a=Math.PI/180*(60*i-30);return[x+s*Math.cos(a),y+s*Math.sin(a)*squash];};
  const centers=hexes.map(([q,r])=>[cx+s*SQ*(q+r/2),cy+s*1.5*r*squash]).sort((a,b)=>a[1]-b[1]);
- const slab=Math.max(6,s*.22);
  g.fillStyle='rgba(40,50,40,.10)';g.beginPath();g.ellipse(W/2,cy+(minY+maxY)/2*s+slab+s*.25,(maxX-minX+SQ)*s*.56,((maxY-minY)/2+squash)*s*1.05+slab,0,0,Math.PI*2);g.fill();
  for(const[x,y]of centers){
   g.beginPath();for(let i=0;i<6;i++){const p=corner(x,y,i);i?g.lineTo(p[0],p[1]+slab):g.moveTo(p[0],p[1]+slab);}g.closePath();g.fillStyle='#6b4f36';g.fill();
@@ -511,6 +542,7 @@ function r7SafeGL(action){
  try{action();return true;}catch(error){console.warn('NIGIN R8 GPU fallback',error);r7GLFailure(error);return false;}
 }
 function switchView(value){
+ engine.resume=false;
  if(r8Audit.running)r8Stop('ABORT_VIEW_CHANGED');
  if(value==='live'){
   if(!engine.ready)createGL();
@@ -1037,11 +1069,12 @@ function r14ExportSoak(){if(r14Soak.last)vegDownload('NIGIN_Vegetation_R18_Stabi
 function shader(gl,type,src){const s=gl.createShader(type);if(!s)throw Error('GPU could not allocate shader');try{gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error((type===gl.VERTEX_SHADER?'Vertex':'Fragment')+': '+gl.getShaderInfoLog(s));return s;}catch(e){gl.deleteShader(s);throw e;}}
 // R11: a failed fragment compile must release the already-created vertex shader.
 function program(gl,v,f){let vs=null,fs=null,p=null;try{vs=shader(gl,gl.VERTEX_SHADER,v);fs=shader(gl,gl.FRAGMENT_SHADER,f);p=gl.createProgram();if(!p)throw Error('GPU could not allocate program');gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('Link: '+gl.getProgramInfoLog(p));return p;}catch(e){if(p)gl.deleteProgram(p);throw e;}finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}}
-// R18.4.1 Windkern: eine Quelle fuer 2.5D (JS) und WebGL (GLSL). Alle Winkel in rad, qualitative Bewegung.
+// R18.4.2 Windkern: eine Quelle fuer 2.5D (JS) und WebGL (GLSL). Alle Winkel in rad, qualitative Bewegung.
 const TAU=2*Math.PI;
-const WIND=Object.freeze({gain:Object.freeze({meadow:.37,wheat:.52}),turn:Object.freeze({meadow:2,wheat:1.72}),limit:.60,lag:.16,flutter:.045,cross:.030});
+const WIND=Object.freeze({gain:Object.freeze({meadow:.37,wheat:.52}),turn:Object.freeze({meadow:2,wheat:1.72}),limit:.60,lag:.16,flutter:.045,cross:.030,sway:Object.freeze({meadow:3.4,wheat:TAU})});
 const windPhase=[0,0,0,0];
-const windRates=w=>[1.15+.12*w,.56+.07*w,2.4+.3*w,3.4];
+// Eigenschwingung: Weizenhalme rund 1 Hz (Winterweizen 1,0 Hz, Sommerweizen 1,5 Hz; Berry u. a. 2004). Wiese und Boeen sind gestaltet, nicht gemessen.
+const windRates=(w,biome=state.biome)=>[1.15+.12*w,.56+.07*w,2.4+.3*w,WIND.sway[biome]];
 // Phasen werden aufsummiert statt als t*Rate(w) berechnet: kein Sprung am Windregler, keine wachsenden Zahlen.
 function windAdvance(dt){const r=windRates(state.wind);for(let i=0;i<4;i++)windPhase[i]=(windPhase[i]+dt*r[i])%TAU;}
 function windReset(){windPhase.fill(0);}
@@ -1068,7 +1101,7 @@ precision highp float;
 float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
 float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.0,a=.50;for(int j=0;j<4;j++){v+=a*noise2(p);p=p*2.03+vec2(3.9,8.1);a*=.5;}return v;}
-// R18.4.1: haengt nur von Laengs- und Querkoordinate zum Wind ab (drehinvariant), Phasen kommen fertig von der CPU.
+// R18.4.2: haengt nur von Laengs- und Querkoordinate zum Wind ab (drehinvariant), Phasen kommen fertig von der CPU.
 float gust(vec2 p,vec3 ph,float ms,vec2 dir){
  float v=dot(p,dir),q=dot(p,vec2(-dir.y,dir.x));
  float g1=sin(1.13*v-ph.x+.45*sin(.61*q+1.7)+.30*sin(.29*v-.83*q+4.1));
@@ -1286,8 +1319,9 @@ function cpuSize(){const r=Math.min(devicePixelRatio||1,1.65),maxPixels=1600000;
  return [w,h];}
 function cpuCamera(w,h){const f=fieldFrame(state.count),top=PLANT_TOP[state.biome];
  const a=Math.cos(state.yaw),b=Math.sin(state.yaw),s=Math.sin(state.pitch),c=Math.cos(state.pitch);
- const scale=Math.min(w/(2*f.radius+.8*top),h/(2*f.radius*s+(top+.13)*c))*.86/state.zoom,cy=h*.465+(top-.13)*c*scale*.5;
- const project=(x,y,z)=>{x-=f.x;z-=f.z;return {x:w*.5+(x*a-z*b)*scale,y:cy+((x*b+z*a)*s-y*c)*scale};};
+ const v=sceneBox(),cx=(v.x+v.w/2)*w;
+ const scale=Math.min(v.w*w/(2*f.radius+.8*top),v.h*h/(2*f.radius*s+(top+.13)*c))*.93/state.zoom,cy=(v.y+v.h/2)*h+(top-.13)*c*scale*.5;
+ const project=(x,y,z)=>{x-=f.x;z-=f.z;return {x:cx+(x*a-z*b)*scale,y:cy+((x*b+z*a)*s-y*c)*scale};};
  const depth=(x,z)=>x*b+z*a;return {project,depth,scale};}
 function cpuGround(ctx,w,h,cam){
  const pal=R9_LIGHT[state.light],bg=ctx.createLinearGradient(0,0,0,h);
@@ -1433,11 +1467,10 @@ function createGL(){
    w=Math.max(2,Math.floor(w*cap));h=Math.max(2,Math.floor(h*cap));
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
-   // Umkugel des Feldes in das kleinere Halbfeld einpassen: auch im Hochformat vollstaendig sichtbar.
-   const f=fieldFrame(state.count),top=PLANT_TOP[state.biome],half=Math.min(.385,Math.atan(Math.tan(.385)*w/h));
-   const d=Math.hypot(f.radius,top*.5)/Math.sin(half)*1.04*state.zoom,target=[f.x,top*.40-.05*d,f.z]; // Szene ueber der Lichtleiste
+   const f=fieldFrame(state.count),top=PLANT_TOP[state.biome],v=sceneBox(),fit=fitCamera(f.radius,top,state.pitch,w/h,v),d=fit.d*state.zoom,target=[f.x,top*.40,f.z];
    const eye=[target[0]+d*Math.cos(state.pitch)*Math.sin(state.yaw),target[1]+d*Math.sin(state.pitch),target[2]+d*Math.cos(state.pitch)*Math.cos(state.yaw)];
-   const vp=matMul(matPerspective(.77,w/h,.07,250),matLookAt(eye,target,[0,1,0]));
+   const lens=matPerspective(FOV,w/h,.07,250);lens[8]=-fit.x;lens[9]=-fit.y; // Objektivverschiebung in die freie Flaeche
+   const vp=engine.vp=matMul(lens,matLookAt(eye,target,[0,1,0]));
    gl.useProgram(programs.gp);gl.uniformMatrix4fv(gl.getUniformLocation(programs.gp,'vp'),false,vp);gl.uniform1f(gl.getUniformLocation(programs.gp,'wheat'),state.biome==='wheat'?1:0);gl.uniform1f(gl.getUniformLocation(programs.gp,'uMood'),R9_LIGHT[state.light].gl);
    gl.bindVertexArray(engine.geo.vao);gl.drawArrays(gl.TRIANGLES,0,engine.geo.vertices);
    gl.useProgram(programs.pp);gl.uniformMatrix4fv(gl.getUniformLocation(programs.pp,'vp'),false,vp);const wf=windFrame();gl.uniform4fv(gl.getUniformLocation(programs.pp,'uPhase'),wf.phase);gl.uniform3fv(gl.getUniformLocation(programs.pp,'uLag'),wf.lag);gl.uniform3fv(gl.getUniformLocation(programs.pp,'uEye'),eye);gl.uniform1f(gl.getUniformLocation(programs.pp,'uWind'),state.wind);
@@ -1450,6 +1483,15 @@ function createGL(){
   const r8OriginalRender=engine.render;
   engine.render=(...args)=>{let query=r8QueryBegin(gl);try{return r8OriginalRender(...args);}finally{r8QueryEnd(gl,query);}};
  }catch(e){engine.ready=false;engine.programs=null;engine.geo=null;engine.plant=null;$('notice').textContent='WebGL2-Initialisierung fehlgeschlagen (Shader/Context) – Details in Diagnose';$('r7GfxStatus').textContent='WebGL2-Initialisierung fehlgeschlagen; Hardwaretest offen';console.error(e);}
+}
+const FOV=.77;
+// Kleinster Abstand, bei dem Bodenplatte und Halmspitzen samt Windausschlag in die freie Flaeche v passen; x/y verschieben die Bildmitte (NDC).
+function fitCamera(radius,top,pitch,aspect,v){
+ const ty=Math.tan(FOV/2),tx=ty*aspect,s=Math.sin(pitch),c=Math.cos(pitch),pts=[];
+ for(let i=0;i<24;i++)for(const [y,r] of [[-.13,radius],[top,radius+.3*top]]){const a=i*Math.PI/12,z=r*Math.sin(a),h=y-top*.40;pts.push([r*Math.cos(a),h*c-z*s,h*s+z*c]);}
+ const spread=d=>{let x=0,lo=1e9,hi=-1e9;for(const p of pts){const q=d-p[2];if(q<.1)return null;x=Math.max(x,Math.abs(p[0])/q/tx);lo=Math.min(lo,p[1]/q/ty);hi=Math.max(hi,p[1]/q/ty);}return {x,lo,hi};};
+ let near=.1,far=400;for(let i=0;i<40;i++){const d=(near+far)/2,e=spread(d);if(e&&e.x<=v.w*.96&&(e.hi-e.lo)/2<=v.h*.96)far=d;else near=d;}
+ const e=spread(far);return {d:far,x:2*v.x+v.w-1,y:1-2*v.y-v.h-(e.hi+e.lo)/2};
 }
 function matPerspective(fovy,aspect,n,f){const t=1/Math.tan(fovy/2),m=new Float32Array(16);m[0]=t/aspect;m[5]=t;m[10]=(f+n)/(n-f);m[11]=-1;m[14]=(2*f*n)/(n-f);return m;}
 function normalize(a){let d=Math.hypot(...a);return a.map(x=>x/Math.max(1e-9,d));}
@@ -1492,7 +1534,7 @@ function refresh(){
  updateText();
 }
 function setup(){
- $('notice').textContent='Offline-Bildstudie · 3D-Modus optional · R18';
+ $('notice').textContent='Offline-Bildstudie · 3D-Modus optional';
  const tb=$('r7ToolsToggle'),foot=$('r7Footer');
  r9UpdateLighting();
  document.querySelectorAll('#r9SceneTools button[data-light]').forEach(b=>b.addEventListener('click',()=>r9SetLight(b.dataset.light)));
@@ -1558,11 +1600,11 @@ function setup(){
   else return;
   e.preventDefault();
  });
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();r14StopSoak('ABORT_CONTEXT_LOST');r8Stop('ABORT_CONTEXT_LOST');r8Audit.pending=[];r8Audit.extension=null;engine.ready=false;engine.geo=null;engine.plant=null;engine.programs=null;$('r7GfxStatus').textContent='GPU-Kontext verloren · Ersatzdarstellung';state.view=cpuCtx?'cpu':'photo';if(cpuCtx){showCPU();$('perf').hidden=false;}else showPhoto();updateText();$('notice').textContent='WebGL2-Kontext verloren – Ersatzdarstellung aktiv';});
- canvas.addEventListener('webglcontextrestored',()=>{r8Audit.pending=[];r8Audit.extension=null;engine.ready=false;engine.geo=null;engine.plant=null;engine.programs=null;createGL();if(engine.ready){try{engine.rebuild();$('notice').textContent='GPU-Programme und Szenengeometrie nach Kontextverlust neu aufgebaut · Bildprüfung ausstehend';$('r7GfxStatus').textContent='GPU-Ressourcen neu aufgebaut · keine Hardwarefreigabe';}catch(error){engine.ready=false;engine.geo=null;engine.plant=null;engine.programs=null;$('notice').textContent='GPU-Neuaufbau fehlgeschlagen · Ersatzdarstellung bleibt aktiv';console.warn('R11 restoration rebuild failed',error);}}else $('notice').textContent='WebGL2-Wiederherstellung nicht möglich';});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();engine.resume=state.view==='live'&&!r11Main.running;r14StopSoak('ABORT_CONTEXT_LOST');r8Stop('ABORT_CONTEXT_LOST');r8Audit.pending=[];r8Audit.extension=null;engine.ready=false;engine.geo=null;engine.plant=null;engine.programs=null;$('r7GfxStatus').textContent='GPU-Kontext verloren · Ersatzdarstellung';state.view=cpuCtx?'cpu':'photo';if(cpuCtx){showCPU();$('perf').hidden=false;}else showPhoto();updateText();$('notice').textContent='WebGL2-Kontext verloren – Ersatzdarstellung aktiv';});
+ canvas.addEventListener('webglcontextrestored',()=>{r8Audit.pending=[];r8Audit.extension=null;engine.ready=false;engine.geo=null;engine.plant=null;engine.programs=null;createGL();if(engine.ready){try{engine.rebuild();$('notice').textContent='GPU-Programme und Szenengeometrie nach Kontextverlust neu aufgebaut · Bildprüfung ausstehend';$('r7GfxStatus').textContent='GPU-Ressourcen neu aufgebaut · keine Hardwarefreigabe';if(engine.resume){switchView('live');if(state.view==='live')$('notice').textContent='3D-Ansicht nach Unterbrechung wiederhergestellt';}}catch(error){engine.ready=false;engine.geo=null;engine.plant=null;engine.programs=null;$('notice').textContent='GPU-Neuaufbau fehlgeschlagen · Ersatzdarstellung bleibt aktiv';console.warn('R11 restoration rebuild failed',error);}}else $('notice').textContent='WebGL2-Wiederherstellung nicht möglich';});
  // Auch ohne Fensteraenderung neu zeichnen (z. B. Werkzeugleiste auf/zu); haelt den Prueflabor-Knopf unter der Kopfzeile.
- const layout=()=>{const r=stage.getBoundingClientRect();document.documentElement.style.setProperty('--stage-top',Math.round(r.top)+'px');cpuEngine.baseKey='';state.dirty=true;};
- window.addEventListener('resize',layout);if(typeof ResizeObserver==='function')new ResizeObserver(layout).observe(stage);layout();
+ const layout=()=>{const r=stage.getBoundingClientRect();document.documentElement.style.setProperty('--stage-top',Math.round(r.top)+'px');sceneBoxCache=null;cpuEngine.baseKey='';state.dirty=true;if(state.view==='photo')photoTransform();};
+ window.addEventListener('resize',layout);if(typeof ResizeObserver==='function'){const seen=new ResizeObserver(layout);for(const e of [stage,$('overlayText'),$('r9SceneTools')])seen.observe(e);}layout();
  $('r8Diag').addEventListener('toggle',()=>$('nx-open').classList.toggle('nx-covered',$('r8Diag').open));
  const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');motionQuery.addEventListener?.('change',e=>{if(e.matches&&!state.paused){r14StopSoak('ABORT_REDUCED_MOTION');if(r8Audit.running)r8Stop('ABORT_REDUCED_MOTION');state.paused=true;state.dirty=true;updateText();}});
  document.addEventListener('visibilitychange',()=>{state.last=0;state.dirty=true;if(document.hidden){r14StopSoak('ABORT_HIDDEN');r8Stop('ABORT_HIDDEN');}});
@@ -1571,7 +1613,7 @@ function setup(){
 if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_R14_TEST',{value:Object.freeze({r14Soak,r14StartSoak,r14StopSoak,r14Tick,r14HistogramPercentile,r14Report})});if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_R13_TEST',{value:Object.freeze({r13Sweep,r13RunSweep,R13_SCENES,r13Display})});if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_R11_TEST',{value:Object.freeze({r11Main,r11RunMain,r11SceneCanary,r11SceneSignature,program,shader,engine})});
 if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_R10_TEST',{value:Object.freeze({r10Probe,r10RunProbe,r10PixelCanary,r10ShaderCanary,r8Signature})});
 if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_R9_TEST',{value:Object.freeze({r9SetLight,r9SetFocus,r8Audit,R9_LIGHT,r8Start,r8Stop})});
-if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_TEST',{value:Object.freeze({state,cpuEngine,WIND,windPhase,windRates,windAdvance,windReset,windFrame,windGust,windBend,arcChord,fieldFrame,cpuCamera,COMMON,plantVS,plantFS,engine,makeCells,makePlants,point,R,drawCPU:cpuDraw,rebuildCPU:cpuRebuild})});
+if(window.__NIGIN_VEGETATION_QA__==='LOCAL_TEST_ONLY')Object.defineProperty(window,'__NIGIN_VEG_TEST',{value:Object.freeze({state,cpuEngine,WIND,windPhase,windRates,windAdvance,windReset,windFrame,windGust,windBend,arcChord,fieldFrame,OUTLINE,studyFrame,freeBox,sceneBox,fitCamera,cpuCamera,COMMON,plantVS,plantFS,engine,makeCells,makePlants,point,R,drawCPU:cpuDraw,rebuildCPU:cpuRebuild})});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 
 // R5 — explicit offline, bounded, fail-closed parameter exchange. No 3D mesh import.
@@ -1594,7 +1636,7 @@ $('vegInput').addEventListener('change',async e=>{const file=e.target.files?.[0]
  }catch(err){vegNotify('Import abgelehnt, Szene unverändert: '+String(err.message).slice(0,110));}finally{e.target.value='';}
 });
 $('vegPng').addEventListener('click',()=>{if(state.view!=='cpu'){vegNotify('PNG nur im Canvas-2.5D-Modus verfügbar.');return;}
- try{cpuDraw();cpuCanvas.toBlob(blob=>{if(blob){vegDownload('NIGIN_Vegetation_R5_Canvas.png',blob,'image/png');vegNotify('PNG-Download angefordert.');}else vegNotify('PNG-Ausgabe fehlgeschlagen.');},'image/png');}catch(e){vegNotify('PNG-Exportfehler: '+String(e.message).slice(0,90));}
+ try{cpuEngine.fullFrame=true;cpuEngine.baseKey='';cpuDraw();cpuCanvas.toBlob(blob=>{if(blob){vegDownload('NIGIN_Vegetation_R5_Canvas.png',blob,'image/png');vegNotify('PNG-Download angefordert.');}else vegNotify('PNG-Ausgabe fehlgeschlagen.');},'image/png');}catch(e){vegNotify('PNG-Exportfehler: '+String(e.message).slice(0,90));}finally{cpuEngine.fullFrame=false;cpuEngine.baseKey='';state.dirty=true;}
 });
 function cameraAction(action){
  if(state.view==='photo'){

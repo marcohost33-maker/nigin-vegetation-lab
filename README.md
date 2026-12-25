@@ -1,6 +1,6 @@
 <h1 align="center">NIGIN · Vegetation Lab</h1>
 
-<p align="center"><b><a href="https://marcohost33-maker.github.io/nigin-vegetation-lab/NIGIN_VegetationLab_R18_4_1.html">▶ Im Browser spielen</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/marcohost33-maker/nigin-vegetation-lab/blob/main/NIGIN_VegetationLab_R18_4_1.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R18.4.1 · Vorschau</p>
+<p align="center"><b><a href="https://marcohost33-maker.github.io/nigin-vegetation-lab/NIGIN_VegetationLab_R18_4_2.html">▶ Im Browser spielen</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/marcohost33-maker/nigin-vegetation-lab/blob/main/NIGIN_VegetationLab_R18_4_2.html">⬇ HTML herunterladen</a></b> &nbsp;·&nbsp; Version R18.4.2 · Vorschau</p>
 <p align="center"><sub>Eine Datei · läuft offline · ohne Konto · die Welt sendet keine Daten</sub></p>
 
 <p align="center"><img src="docs/screenshot.png" width="720" alt="Bildschirmfoto aus dem Vegetation Lab in der Bildstudie: ein goldenes Kornfeld aus 24 Sechsecken mit dichten Ähren auf einer braunen Erdplatte vor hellem Hintergrund. Oben die Wahl zwischen Wiese und Kornfeld sowie Bildstudie, WebGL 3D und Windszene 2.5D, in der Mitte unten die Lichtwahl Morgen, Tag, Abend, ganz unten Fläche, Windindex und die Knöpfe Pause, Reset und Hilfe."></p>
@@ -36,14 +36,14 @@ Ein Gamepad und ein Vollbild-Knopf sind in dieser Fassung noch nicht vorhanden.
 - **Sichtbarer Fokus:** Knöpfe, Eingabefelder sowie die 2.5D- und die 3D-Szene zeigen einen deutlichen Fokusrahmen.
 - **Ohne Ziehgesten:** Drehen, Neigen, Zoomen und Zurücksetzen gehen auch über die Knöpfe unter *Kamera steuern*.
 - **Einzeltasten abschaltbar:** In der Hilfe (**?**) lassen sich Tastenkürzel ohne angewählte Szene ausschalten, damit Spracheingabe nichts versehentlich auslöst.
-- **Zielgrössen:** Alle Bedienelemente der Hauptansicht sind mindestens 24 × 24 CSS-Pixel gross und werden nicht verdeckt; geprüft in Chromium bei fünf Fenstergrössen, noch nicht auf echten Geräten.
+- **Zielgrössen:** Alle Bedienelemente der Hauptansicht sind mindestens 24 × 24 CSS-Pixel gross und werden nicht verdeckt; geprüft in Chromium, Firefox und WebKit bei fünf Fenstergrössen, noch nicht auf echten Geräten.
 - **Pause bei Tab-Wechsel:** Ist der Tab verborgen, rechnet und zeichnet das Labor nicht weiter.
 - **Noch nicht:** Tasten umbelegen, Textgrösse einstellen, Gamepad, Vollbild.
 
 ## Was es ist und was (noch) nicht
 
 - Alle Bilder und Texturen erzeugt das Programm selbst (Code); es sind keine Fotos, keine KI-Bilder und keine Felddaten eingebettet. Die **Bildstudie** ist eine stilisierte Tafel, kein fotorealistisches Bild.
-- Der Wind ist qualitativ, nicht in m/s gemessen; 3D ist Beta und braucht WebGL2.
+- Der Wind ist qualitativ, nicht in m/s gemessen. Nur die Eigenschwingung der Weizenhalme (1 Hz) folgt der Fachliteratur (Berry u. a. 2004, dort 1,0 Hz für Winterweizen); 3D ist Beta und braucht WebGL2.
 - 3D und 2.5D nutzen dasselbe Windfeld. Es dreht sich mit der gewählten Windrichtung mit, und Halme behalten beim Biegen ihre Länge.
 
 ## Datenschutz
@@ -59,7 +59,7 @@ SHA-256 (auch in `SHA256SUMS.txt`). Die Vorgängerin R18.4 bleibt unverändert h
 
 ```
 2c0bf2c642c06e9dc8cb5da3bab0266a66ca3b3346d67e1984fbadc15e41c514  NIGIN_VegetationLab_R18_4.html
-eea2c3bcfcf3df0be41cd0186efd331b0bcb89ec3764b2278e5f833e3265255c  NIGIN_VegetationLab_R18_4_1.html
+13075e33fb2d267679ba3ee92a4a79bfd2a40024d0dc866664e3a5a69bea1dcc  NIGIN_VegetationLab_R18_4_2.html
 ```
 
 ## Prüfen und ändern
@@ -70,7 +70,7 @@ node --test tests/windkern.test.mjs  # Rechenkern, ohne Browser
 node --test tests/browser.test.mjs   # Bedienung und Darstellung (braucht das Paket playwright)
 ```
 
-Nach einer Änderung an der HTML-Datei erneuert `node tools/csp.mjs schreiben` die Hashes. Die Browserprüfung läuft mit Software-Rendering; sie ersetzt keinen Test auf echten Geräten.
+Nach einer Änderung an der HTML-Datei erneuert `node tools/csp.mjs schreiben` die Hashes. Eine andere Browser-Engine wählt `LAB_BROWSER=firefox` oder `LAB_BROWSER=webkit`. Die Browserprüfung läuft mit Software-Rendering; sie ersetzt keinen Test auf echten Geräten.
 
 Was sich je Version geändert hat, steht in [CHANGELOG.md](CHANGELOG.md).
 
