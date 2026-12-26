@@ -59,7 +59,7 @@ SHA-256 (auch in `SHA256SUMS.txt`). Die Vorgängerin R18.4 bleibt unverändert h
 
 ```
 2c0bf2c642c06e9dc8cb5da3bab0266a66ca3b3346d67e1984fbadc15e41c514  NIGIN_VegetationLab_R18_4.html
-afed01d9e35508c48897f970ddcee5c34bd3268131b233d59b5f027e8f838cea  NIGIN_VegetationLab_R18_4_2.html
+0d73de71969b480c5105c2ab828aba01323643cfd784ae0b69242f73ba11cf68  NIGIN_VegetationLab_R18_4_2.html
 ```
 
 ## Prüfen und ändern

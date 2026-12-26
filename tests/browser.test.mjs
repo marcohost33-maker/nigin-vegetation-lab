@@ -138,6 +138,19 @@ test('Kein Knopf liegt auf einem anderen; Prueflabor sitzt oben links in der Kop
   }
 });
 
+test('Kopfzeile haelt auch bei 30 % breiterer Schrift: Prueflabor neben dem Namen, nichts ragt hinaus', opt, async () => {
+  for (const width of [320, 360, 390, 599, 768, 1280]) {
+    const {page, close} = await open({viewport: {width, height: 720}});
+    const bad = await page.evaluate(async () => {
+      const all = [...document.querySelectorAll('header *')], size = all.map(e => parseFloat(getComputedStyle(e).fontSize)); all.forEach((e, i) => { e.style.fontSize = size[i] * 1.3 + 'px'; });
+      await new Promise(r => setTimeout(r, 60)); const box = q => document.querySelector(q).getBoundingClientRect(), lab = box('#nx-open'), brand = box('.brand'), text = box('.brand>div'), out = [];
+      if (Math.abs(lab.top + lab.height / 2 - brand.top - brand.height / 2) > 8 || lab.left < text.right - 1) out.push('Prueflabor nicht neben dem Namen');
+      for (const e of document.querySelectorAll('header button')) { const r = e.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth + .5) out.push(`${e.textContent.trim()} ragt hinaus`); }
+      return out; });
+    assert.deepEqual(bad, [], `${width}`); await close();
+  }
+});
+
 test('Haupt-Renderer uebersteht Kontextverlust; reduzierte Bewegung startet angehalten', opt, async () => {
   const {page, close} = await open({reducedMotion: 'reduce'});
   assert.equal(await page.evaluate(() => window.__NIGIN_VEG_TEST.state.paused), true);
