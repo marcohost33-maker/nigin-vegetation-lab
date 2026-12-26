@@ -114,6 +114,30 @@ test('Bedienelemente sind nirgends verdeckt und mindestens 24 px gross', opt, as
   }
 });
 
+test('Kein Knopf liegt auf einem anderen; Prueflabor sitzt oben links in der Kopfzeile, nicht ueber der Szene', opt, async () => {
+  for (const [width, height] of [[1920, 1080], [1280, 720], [1000, 640], [768, 1024], [667, 375], [390, 844], [320, 568], [844, 390]]) {
+    const {page, close} = await open({viewport: {width, height}});
+    for (const tools of [false, true]) {
+      if (tools) await press(page, '#r7ToolsToggle');
+      await settle(page);
+      const bad = await page.evaluate(() => {
+        const box = e => e.getBoundingClientRect(), hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+        const stage = box(document.querySelector('#stage')), foot = document.querySelector('footer'), lab = box(document.querySelector('#nx-open')), brand = box(document.querySelector('.brand')), out = [];
+        // Was in der gerollten Fussleiste ausserhalb ihres Ausschnitts liegt, ist nicht sichtbar.
+        const seen = e => { if (!e.checkVisibility() || e.closest('#nx-dialog,.r8Inside')) return false; if (!foot.contains(e)) return true; const r = box(e), f = box(foot); return r.top >= f.top - 1 && r.bottom <= f.bottom + 1; };
+        const all = [...document.querySelectorAll('button,select,summary,input')].filter(seen);
+        all.forEach((a, i) => all.slice(i + 1).forEach(b => { if (!a.contains(b) && !b.contains(a) && hit(box(a), box(b))) out.push(`${a.id || a.textContent.trim()} auf ${b.id || b.textContent.trim()}`); }));
+        if (hit(lab, stage)) out.push('Prueflabor ueber der Szene');
+        if (hit(lab, brand) || Math.abs(lab.top + lab.height / 2 - brand.top - brand.height / 2) > 8 || lab.left < 0 || lab.right > innerWidth) out.push('Prueflabor nicht neben dem Namen');
+        return out; });
+      assert.deepEqual(bad, [], `${width}x${height} Werkzeuge ${tools}`);
+    }
+    await page.click('#nx-open'); assert.equal(await page.isVisible('#nx-dialog'), true); await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'nx-open', 'Fokus kehrt zum Knopf zurueck');
+    await close();
+  }
+});
+
 test('Haupt-Renderer uebersteht Kontextverlust; reduzierte Bewegung startet angehalten', opt, async () => {
   const {page, close} = await open({reducedMotion: 'reduce'});
   assert.equal(await page.evaluate(() => window.__NIGIN_VEG_TEST.state.paused), true);

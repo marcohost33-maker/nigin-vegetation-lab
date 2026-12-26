@@ -27,7 +27,7 @@ R18.4 bleibt unverändert liegen. R18.4.1 war ein Zwischenstand und wurde hier n
 - Firefox: Windregler sieht aus wie in den anderen Browsern.
 - Geräteprüfung: „GPU-Prüfung“ und „Haupt-Renderer prüfen“ meldeten in Chromium einen Fehler bei der Wiederherstellung, obwohl der Renderer in Ordnung war.
 - **F** und **Esc** wirkten nicht, solange die 2.5D-Szene angewählt war, und **Esc** verliess die Fokusansicht nicht.
-- Der Knopf „Prüflabor“ verdeckte andere Knöpfe; mehrere Texte lagen übereinander.
+- Der Knopf „Prüflabor“ lag über anderen Knöpfen. Er sitzt jetzt fest in der Kopfzeile neben dem Namen und verdeckt weder Knöpfe noch Szene; in der Fokusansicht ist er ausgeblendet. Mehrere Texte lagen übereinander.
 
 **Hinzugefügt**
 
